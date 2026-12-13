@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: dotnet build src/Yorget.csproj -c Release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $d = "dist/Yorget"
+          New-Item -ItemType Directory -Force "$d/Installers/Drivers" | Out-Null
+          Copy-Item src/bin/Release/Yorget.exe, src/bin/Release/Yorget.exe.config $d
+          Copy-Item Installers/README.txt "$d/Installers/"
+          Copy-Item docs/راهنما.txt $d
+          Compress-Archive -Path $d -DestinationPath dist/Yorget.zip -Force
+
+      - name: Smoke test (app starts and stays open)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist/Yorget/Yorget.exe" -PassThru
+          Start-Sleep -Seconds 10
+          if ($p.HasExited) { throw "Yorget.exe exited early with code $($p.ExitCode)" }
+          Stop-Process -Id $p.Id -Force
+          if (-not (Test-Path "dist/Yorget/yorget.json")) { throw "yorget.json was not created" }
+          Get-Content "dist/Yorget/yorget.json" -TotalCount 15
+          Remove-Item "dist/Yorget/yorget.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yorget
+          path: dist/Yorget/
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Yorget.zip

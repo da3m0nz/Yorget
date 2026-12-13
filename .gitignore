@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+# local installers and saved list are personal
+Installers/*.exe
+Installers/*.msi
+Installers/Drivers/*.exe
+Installers/Drivers/*.msi
+yorget.json
