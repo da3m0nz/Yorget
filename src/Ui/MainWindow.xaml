@@ -1,0 +1,190 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:Yorget;assembly=Yorget">
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="248"/>
+    <ColumnDefinition Width="*"/>
+  </Grid.ColumnDefinitions>
+
+  <!-- ================= Sidebar ================= -->
+  <Border Grid.Column="0" Background="{DynamicResource BgSubtle}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,1,0">
+    <DockPanel Margin="8,0">
+      <!-- brand -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,18,8,20">
+        <Image x:Name="Logo" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="Yorget" Style="{StaticResource T.Title}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- system status + installers folder -->
+      <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,14">
+        <TextBlock Text="سیستم" Style="{StaticResource T.Meta}" Margin="8,0,0,6"/>
+        <Grid Height="32" Margin="8,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Grid Width="16" Height="16">
+            <Ellipse x:Name="WingetDot" Width="8" Height="8" Fill="{DynamicResource Text3}"/>
+          </Grid>
+          <TextBlock x:Name="WingetText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13"
+                     Foreground="{DynamicResource TextNav}" TextTrimming="CharacterEllipsis" Text="در حال بررسی winget"/>
+        </Grid>
+        <Grid Height="32" Margin="8,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <local:LIcon Kind="monitor" Foreground="{DynamicResource Text2}"/>
+          <TextBlock x:Name="GpuText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13"
+                     Foreground="{DynamicResource TextNav}" TextTrimming="CharacterEllipsis" Text="کارت گرافیک"/>
+        </Grid>
+        <Button x:Name="FolderButton" Style="{StaticResource Btn.Nav}" Margin="0,2,0,0" ToolTip="فایل‌های نصبی و درایورها را این‌جا بگذارید">
+          <StackPanel Orientation="Horizontal">
+            <local:LIcon Kind="folder-open" Foreground="{DynamicResource Text2}"/>
+            <TextBlock Text="پوشه فایل‌های نصبی" Margin="10,0,0,0" FontSize="13" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+
+      <!-- categories -->
+      <TextBlock DockPanel.Dock="Top" Text="دسته‌ها" Style="{StaticResource T.Meta}" Margin="8,0,0,6"/>
+      <ListBox x:Name="NavList" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NavItem}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <local:LIcon Kind="{Binding Icon}" Foreground="{DynamicResource Text2}"/>
+              <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="10,0,8,0" VerticalAlignment="Center"
+                         Foreground="{DynamicResource TextNav}" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Grid.Column="2" Text="{Binding Count}" FontSize="12.5" VerticalAlignment="Center" Foreground="{DynamicResource Text3}"/>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </Border>
+
+  <!-- ================= Main ================= -->
+  <DockPanel Grid.Column="1" Background="{DynamicResource Bg}">
+
+    <!-- top bar -->
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Hairline}" BorderThickness="0,0,0,1" Padding="24,0" Height="64">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="TitleText" Style="{StaticResource T.Title}" Text="همه برنامه‌ها"/>
+          <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+            <TextBlock x:Name="CountText" Style="{StaticResource T.Meta}" VerticalAlignment="Center"/>
+            <TextBlock Text=" · " Style="{StaticResource T.Meta}" Foreground="{DynamicResource Text3}" VerticalAlignment="Center"/>
+            <Button x:Name="AllButton" Style="{StaticResource Btn.Ghost}" Content="انتخاب همه" FontSize="12.5" Height="22" Padding="4,0"/>
+            <Button x:Name="NoneButton" Style="{StaticResource Btn.Ghost}" Content="هیچ‌کدام" FontSize="12.5" Height="22" Padding="4,0"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Grid Width="220" Margin="0,0,8,0">
+            <TextBox x:Name="SearchBox" Style="{StaticResource Input.Search}" Tag="جستجو"/>
+            <local:LIcon Kind="search" Size="14" Foreground="{DynamicResource Text3}" HorizontalAlignment="Left" Margin="11,0,0,0" IsHitTestVisible="False"/>
+          </Grid>
+          <Button x:Name="AddButton" Style="{StaticResource Btn.Secondary}">
+            <StackPanel Orientation="Horizontal">
+              <local:LIcon Kind="plus" Size="16"/>
+              <TextBlock Text="افزودن برنامه" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- footer -->
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Hairline}" BorderThickness="0,1,0,0" Padding="24,0" Height="68">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+          <TextBlock x:Name="FooterText" Style="{StaticResource T.Body}" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="FooterSub" Style="{StaticResource T.Meta}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+          <ProgressBar x:Name="Progress" Style="{StaticResource Progress}" Margin="0,8,0,0" MaxWidth="420" HorizontalAlignment="Stretch" Visibility="Collapsed"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="LogButton" Style="{StaticResource Btn.Ghost}" Content="گزارش" Height="36" Padding="12,0" Margin="0,0,8,0"/>
+          <Button x:Name="StopButton" Style="{StaticResource Btn.Secondary}" Content="توقف" Height="36" Margin="0,0,8,0" Visibility="Collapsed"/>
+          <Button x:Name="InstallButton" Style="{StaticResource Btn.Primary}">
+            <StackPanel Orientation="Horizontal">
+              <local:LIcon Kind="download" Size="16"/>
+              <TextBlock x:Name="InstallText" Text="نصب" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- log -->
+    <Border x:Name="LogPanel" DockPanel.Dock="Bottom" Height="190" Visibility="Collapsed"
+            Background="{DynamicResource BgSubtle}" BorderBrush="{DynamicResource Hairline}" BorderThickness="0,1,0,0">
+      <TextBox x:Name="LogBox" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="20,12"
+               Foreground="{DynamicResource Text2}" FontFamily="Cascadia Mono, Consolas" FontSize="12"
+               FlowDirection="LeftToRight" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+    </Border>
+
+    <!-- app list -->
+    <Grid>
+      <ScrollViewer x:Name="ListScroll" VerticalScrollBarVisibility="Auto" Padding="12,8,12,16" Focusable="False">
+        <ItemsControl x:Name="AppList">
+          <ItemsControl.Resources>
+            <DataTemplate DataType="{x:Type local:HeaderRow}">
+              <TextBlock Text="{Binding Title}" Style="{StaticResource T.Meta}" Margin="12,18,0,6"/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type local:AppRow}">
+              <Border x:Name="Row" Height="56" CornerRadius="10" Padding="10,0,8,0" Background="Transparent" Cursor="Hand">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <CheckBox Style="{StaticResource Check}" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"/>
+                  <Border Grid.Column="1" Width="32" Height="32" CornerRadius="8" Background="{DynamicResource Chip}" Margin="10,0,12,0">
+                    <local:LIcon Kind="{Binding Icon}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Center"/>
+                  </Border>
+                  <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Subtitle}" FontSize="12.5" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                  </StackPanel>
+                  <StackPanel x:Name="Status" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,8,0">
+                    <Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" Margin="0,1,8,0"/>
+                    <TextBlock Text="{Binding StatusText}" FontSize="12.5" Foreground="{DynamicResource Text2}"/>
+                  </StackPanel>
+                  <StackPanel x:Name="Actions" Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Hidden">
+                    <Button Style="{StaticResource Btn.Icon}" Command="{Binding EditCommand}" ToolTip="ویرایش">
+                      <local:LIcon Kind="pencil" Size="15"/>
+                    </Button>
+                    <Button Style="{StaticResource Btn.Icon}" Command="{Binding DeleteCommand}" ToolTip="حذف" Margin="2,0,0,0">
+                      <local:LIcon Kind="trash-2" Size="15"/>
+                    </Button>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding StatusText}" Value="">
+                  <Setter TargetName="Status" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Row" Property="Background" Value="{DynamicResource Hover}"/>
+                  <Setter TargetName="Actions" Property="Visibility" Value="Visible"/>
+                </Trigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ItemsControl.Resources>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <!-- empty state -->
+      <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+        <local:LIcon Kind="search" Size="20" Foreground="{DynamicResource Text3}" HorizontalAlignment="Center"/>
+        <TextBlock Text="برنامه‌ای پیدا نشد" Style="{StaticResource T.Body}" HorizontalAlignment="Center" Margin="0,10,0,2"/>
+        <TextBlock Text="عبارت دیگری را جستجو کنید یا برنامه جدیدی اضافه کنید." Style="{StaticResource T.Meta}" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Grid>

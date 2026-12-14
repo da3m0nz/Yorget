@@ -1,0 +1,83 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Yorget;assembly=Yorget"
+        Padding="24,22,24,20">
+  <DockPanel>
+    <TextBlock x:Name="Heading" DockPanel.Dock="Top" Style="{StaticResource T.Title}" Text="افزودن برنامه" Margin="0,0,0,20"/>
+
+    <!-- footer -->
+    <Grid DockPanel.Dock="Bottom" Margin="0,20,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="CancelButton" Style="{StaticResource Btn.Secondary}" Content="انصراف" Height="36" Padding="16,0" Margin="0,0,8,0" IsCancel="True"/>
+        <Button x:Name="SaveButton" Style="{StaticResource Btn.Primary}" Content="ذخیره"/>
+      </StackPanel>
+    </Grid>
+
+    <StackPanel>
+      <!-- type -->
+      <TextBlock Text="روش نصب" Style="{StaticResource T.Label}"/>
+      <WrapPanel x:Name="TypePanel" Margin="0,0,0,12">
+        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="winget" Content="winget"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="local" Content="فایل نصبی"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="url" Content="لینک دانلود"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="command" Content="دستور"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="gpu" Content="درایور گرافیک"/>
+      </WrapPanel>
+
+      <!-- name -->
+      <TextBlock Text="نام" Style="{StaticResource T.Label}"/>
+      <TextBox x:Name="NameBox" Style="{StaticResource Input}" Tag="مثلاً Google Chrome" Margin="0,0,0,16"/>
+
+      <!-- source -->
+      <StackPanel x:Name="SourceBlock">
+        <TextBlock x:Name="SourceLabel" Text="شناسه winget" Style="{StaticResource T.Label}"/>
+        <Grid Margin="0,0,0,6">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="SourceBox" Style="{StaticResource Input.Mono}"/>
+          <Button x:Name="SearchButton" Grid.Column="1" Style="{StaticResource Btn.Secondary}" Height="36" Margin="8,0,0,0">
+            <StackPanel Orientation="Horizontal">
+              <local:LIcon Kind="search" Size="15"/>
+              <TextBlock Text="جستجو" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BrowseButton" Grid.Column="1" Style="{StaticResource Btn.Secondary}" Height="36" Margin="8,0,0,0" Content="انتخاب فایل" Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- winget search results -->
+        <Border x:Name="ResultsPanel" Visibility="Collapsed" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource Border}"
+                Padding="4" Margin="0,4,0,6">
+          <Grid>
+            <ListBox x:Name="ResultsList" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource ResultItem}" MaxHeight="196">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                      <TextBlock Text="{Binding Name}" FontSize="13.5" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                      <TextBlock Text="{Binding Id}" FontSize="12" FontFamily="Cascadia Mono, Consolas" Foreground="{DynamicResource Text2}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Version}" FontSize="12" Foreground="{DynamicResource Text3}" VerticalAlignment="Center" Margin="12,0,4,0" FlowDirection="LeftToRight"/>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="ResultsStatus" Style="{StaticResource T.Meta}" Margin="10,8" Visibility="Collapsed"/>
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <TextBlock x:Name="Hint" Style="{StaticResource T.Meta}" TextWrapping="Wrap" Margin="0,0,0,16" LineHeight="20"/>
+
+      <!-- args -->
+      <StackPanel x:Name="ArgsBlock">
+        <TextBlock Text="پارامتر نصب بی‌صدا (اختیاری)" Style="{StaticResource T.Label}"/>
+        <TextBox x:Name="ArgsBox" Style="{StaticResource Input.Mono}" Tag="/S" Margin="0,0,0,16"/>
+      </StackPanel>
+
+      <!-- category -->
+      <TextBlock Text="دسته" Style="{StaticResource T.Label}"/>
+      <TextBox x:Name="CategoryBox" Style="{StaticResource Input}" Margin="0,0,0,8"/>
+      <WrapPanel x:Name="CategoryChips"/>
+    </StackPanel>
+  </DockPanel>
+</Border>

@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -40,10 +40,22 @@ jobs:
           Get-Content "dist/Yorget/yorget.json" -TotalCount 15
           Remove-Item "dist/Yorget/yorget.json"
 
+      - name: Screenshots
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist/Yorget/Yorget.exe" -ArgumentList "--screenshot", "$pwd/shots" -PassThru -Wait
+          Get-ChildItem shots
+          if (Test-Path shots/error.txt) { Get-Content shots/error.txt; throw "screenshot mode failed" }
+
       - uses: actions/upload-artifact@v7
         with:
           name: Yorget
           path: dist/Yorget/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: shots/
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
