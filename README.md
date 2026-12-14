@@ -1,11 +1,23 @@
-# Yorget
+<p align="center"><img src="assets/yorget-256.png" width="96" alt="Yorget"></p>
+
+<h1 align="center">Yorget</h1>
 
 <div dir="rtl">
 
 **نصب خودکار برنامه‌ها بعد از نصب ویندوز.**
 برنامه‌ها را یک بار انتخاب کنید؛ بعد از هر نصب ویندوز فقط Yorget را اجرا کنید و «نصب موارد انتخاب‌شده» را بزنید.
 
-![پنجره اصلی](docs/screenshots/main-window.png)
+![Yorget](docs/screenshots/light.png)
+
+<details>
+<summary>تصاویر بیشتر</summary>
+
+![در حال نصب](docs/screenshots/installing-light.png)
+![افزودن برنامه](docs/screenshots/add-app-light.png)
+![حالت تاریک](docs/screenshots/dark.png)
+![در حال نصب، حالت تاریک](docs/screenshots/installing-dark.png)
+
+</details>
 
 ## دانلود
 
@@ -22,6 +34,7 @@
 - لیست شما در `yorget.json` کنار برنامه ذخیره می‌شود؛ یک بار تنظیم، برای همیشه
 - برنامه‌هایی که از قبل نصب‌اند رد می‌شوند؛ اجرای دوباره بی‌خطر است
 - بدون نیاز به نصب پیش‌نیاز؛ روی ویندوز ۱۰ و ۱۱ تازه‌نصب اجرا می‌شود
+- حالت روشن و تاریک (همراه با تنظیم ویندوز)، جستجو در لیست، جستجوی winget داخل برنامه
 
 ## ساختار پوشه
 
@@ -45,5 +58,8 @@ Yorget/
 dotnet build src/Yorget.csproj -c Release
 ```
 
-Targets .NET Framework 4.8 (preinstalled on Windows 10/11), WinForms, requires administrator.
+Targets .NET Framework 4.8 (preinstalled on Windows 10/11), WPF UI loaded from embedded XAML, requires administrator.
+`Yorget.exe --screenshot <dir>` renders the README screenshots (CI does this on every push).
+
+Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (OFL 1.1). Icons: [Lucide](https://lucide.dev) (ISC).
 Pushing a tag `v*` builds on GitHub Actions and publishes `Yorget.zip` as a release.
