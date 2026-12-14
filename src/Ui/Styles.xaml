@@ -194,7 +194,7 @@
   </Style>
 
   <!-- ============ Chips (radio) ============ -->
-  <Style x:Key="Chip" TargetType="RadioButton">
+  <Style x:Key="Chip.Radio" TargetType="RadioButton">
     <Setter Property="FontSize" Value="13"/>
     <Setter Property="Height" Value="30"/>
     <Setter Property="Margin" Value="0,0,6,6"/>

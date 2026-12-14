@@ -17,11 +17,11 @@
       <!-- type -->
       <TextBlock Text="روش نصب" Style="{StaticResource T.Label}"/>
       <WrapPanel x:Name="TypePanel" Margin="0,0,0,12">
-        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="winget" Content="winget"/>
-        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="local" Content="فایل نصبی"/>
-        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="url" Content="لینک دانلود"/>
-        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="command" Content="دستور"/>
-        <RadioButton Style="{StaticResource Chip}" GroupName="type" Tag="gpu" Content="درایور گرافیک"/>
+        <RadioButton Style="{StaticResource Chip.Radio}" GroupName="type" Tag="winget" Content="winget"/>
+        <RadioButton Style="{StaticResource Chip.Radio}" GroupName="type" Tag="local" Content="فایل نصبی"/>
+        <RadioButton Style="{StaticResource Chip.Radio}" GroupName="type" Tag="url" Content="لینک دانلود"/>
+        <RadioButton Style="{StaticResource Chip.Radio}" GroupName="type" Tag="command" Content="دستور"/>
+        <RadioButton Style="{StaticResource Chip.Radio}" GroupName="type" Tag="gpu" Content="درایور گرافیک"/>
       </WrapPanel>
 
       <!-- name -->
