@@ -84,6 +84,11 @@ namespace Yorget
             }
         }
 
+        public FlowDirection NameFlow => Bidi.StartsLatin(Name) ? FlowDirection.LeftToRight : FlowDirection.RightToLeft;
+        public TextAlignment NameAlign => Bidi.StartsLatin(Name) ? TextAlignment.Right : TextAlignment.Left;
+        public FlowDirection SubFlow => Bidi.StartsLatin(Subtitle) ? FlowDirection.LeftToRight : FlowDirection.RightToLeft;
+        public TextAlignment SubAlign => Bidi.StartsLatin(Subtitle) ? TextAlignment.Right : TextAlignment.Left;
+
         public bool IsSelected
         {
             get => Entry.Selected;
@@ -110,7 +115,7 @@ namespace Yorget
                 SetStatus("", "Text3");
         }
 
-        public void Refresh() { Raise(nameof(Name), nameof(Icon), nameof(Subtitle), nameof(IsSelected)); ResetStatus(); }
+        public void Refresh() { Raise(nameof(Name), nameof(Icon), nameof(Subtitle), nameof(IsSelected), nameof(NameFlow), nameof(NameAlign), nameof(SubFlow), nameof(SubAlign)); ResetStatus(); }
     }
 
     // ------------------------------------------------------------------ window
@@ -219,7 +224,7 @@ namespace Yorget
             foreach (var a in cfg.Apps) rows.Add(new AppRow(a, OnToggled, EditApp, DeleteApp));
         }
 
-        IEnumerable<string> Categories => cfg.Apps.Select(a => a.Category ?? "سایر").Distinct().OrderBy(c => c, StringComparer.Ordinal);
+        IEnumerable<string> Categories => cfg.Apps.Select(a => a.Category ?? "سایر").Distinct().OrderBy(SortKey, StringComparer.Ordinal);
 
         void BuildNav()
         {
@@ -241,6 +246,22 @@ namespace Yorget
             return c;
         }
 
+        /// <summary>Leading order number of a category ("۴. ابزارها" → 4), or 0.</summary>
+        public static int LeadingNumber(string c)
+        {
+            if (string.IsNullOrEmpty(c)) return 0;
+            int n = 0, i = 0;
+            while (i < c.Length && char.IsDigit(c[i])) { n = n * 10 + (int)char.GetNumericValue(c[i]); i++; }
+            return n;
+        }
+
+        /// <summary>Sort key: numbered categories by number, then the rest by name.</summary>
+        public static string SortKey(string c)
+        {
+            int n = LeadingNumber(c);
+            return (n > 0 ? n.ToString("D4") : "9999") + StripNumber(c);
+        }
+
         void Rebuild()
         {
             var q = (SearchBox.Text ?? "").Trim();
@@ -254,7 +275,7 @@ namespace Yorget
             items.Clear();
             if (currentCategory == null)
             {
-                foreach (var g in list.GroupBy(r => r.Entry.Category ?? "سایر").OrderBy(g => g.Key, StringComparer.Ordinal))
+                foreach (var g in list.GroupBy(r => r.Entry.Category ?? "سایر").OrderBy(g => SortKey(g.Key), StringComparer.Ordinal))
                 {
                     items.Add(new HeaderRow { Title = StripNumber(g.Key) });
                     foreach (var r in g) items.Add(r);
@@ -415,7 +436,7 @@ namespace Yorget
         async Task InstallSelectedAsync()
         {
             var ordered = rows.Where(r => r.IsSelected)
-                              .OrderBy(r => r.Entry.Category ?? "سایر", StringComparer.Ordinal)
+                              .OrderBy(r => SortKey(r.Entry.Category ?? "سایر"), StringComparer.Ordinal)
                               .ThenBy(r => cfg.Apps.IndexOf(r.Entry))
                               .ToList();
             if (ordered.Count == 0) return;

@@ -194,6 +194,22 @@ namespace Yorget
         }
     }
 
+    /// <summary>Text direction for mixed Persian / Latin strings.</summary>
+    public static class Bidi
+    {
+        /// <summary>True when the first strong character is Latin (so the text should flow left-to-right).</summary>
+        public static bool StartsLatin(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            foreach (var c in s)
+            {
+                if (c >= 0x0590 && c <= 0x08FF || c >= 0xFB1D && c <= 0xFEFC) return false;
+                if (char.IsLetter(c)) return true;
+            }
+            return false;
+        }
+    }
+
     public class RelayCommand : ICommand
     {
         readonly Action<object> run;
@@ -227,6 +243,7 @@ namespace Yorget
             FlowDirection = FlowDirection.LeftToRight; // icons are never mirrored
             SnapsToDevicePixels = true;
             VerticalAlignment = VerticalAlignment.Center;
+            HorizontalAlignment = HorizontalAlignment.Center;
         }
 
         protected override Size MeasureOverride(Size available) => new Size(Size, Size);

@@ -122,17 +122,19 @@
       <Setter.Value>
         <ControlTemplate TargetType="CheckBox">
           <Grid Background="Transparent" Width="24" Height="24">
+            <Border x:Name="Fill" Width="18" Height="18" CornerRadius="5" Background="{DynamicResource Bg}"/>
             <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5"
-                    BorderBrush="{DynamicResource CheckBorder}" Background="{DynamicResource Bg}" SnapsToDevicePixels="True"/>
-            <local:LIcon x:Name="Mark" Kind="check" Size="14" StrokeWidth="3" Foreground="{DynamicResource PrimaryText}" Visibility="Collapsed"/>
+                    BorderBrush="{DynamicResource CheckBorder}" Background="Transparent"/>
+            <local:LIcon x:Name="Mark" Kind="check" Size="14" StrokeWidth="3" Foreground="{DynamicResource PrimaryText}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Text2}"/>
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="Box" Property="Background" Value="{DynamicResource Primary}"/>
-              <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Primary}"/>
+              <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Primary}"/>
+              <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
               <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
             </Trigger>
             <Trigger Property="IsKeyboardFocused" Value="True">

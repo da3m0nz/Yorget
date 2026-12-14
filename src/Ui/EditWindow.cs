@@ -20,6 +20,18 @@ namespace Yorget
     {
         public AppEntry Result { get; private set; }
         readonly AppEntry entry;
+        readonly List<string> allCategories;
+
+        /// <summary>Maps a typed category name back to the stored one ("ابزارها" → "۴. ابزارها"); new names get the next number.</summary>
+        string ResolveCategory(string typed)
+        {
+            typed = (typed ?? "").Trim();
+            if (typed.Length == 0) typed = "سایر";
+            var match = allCategories.FirstOrDefault(c => c == typed || MainWindow.StripNumber(c) == typed);
+            if (match != null) return match;
+            int next = allCategories.Select(c => MainWindow.LeadingNumber(c)).DefaultIfEmpty(0).Max() + 1;
+            return Fa.N(next) + ". " + typed;
+        }
 
         readonly TextBlock Heading, SourceLabel, Hint, ResultsStatus;
         readonly TextBox NameBox, SourceBox, ArgsBox, CategoryBox;
@@ -57,12 +69,13 @@ namespace Yorget
             NameBox.Text = e.Name;
             SourceBox.Text = e.Source;
             ArgsBox.Text = e.Args;
-            CategoryBox.Text = e.Category;
+            allCategories = categories.ToList();
+            CategoryBox.Text = MainWindow.StripNumber(e.Category);
 
             foreach (var c in categories)
             {
                 var chip = new Button { Content = MainWindow.StripNumber(c), Tag = c, Style = (Style)FindResource("Btn.Chip") };
-                chip.Click += (s, ev) => CategoryBox.Text = (string)((Button)s).Tag;
+                chip.Click += (s, ev) => CategoryBox.Text = MainWindow.StripNumber((string)((Button)s).Tag);
                 CategoryChips.Children.Add(chip);
             }
 
@@ -223,7 +236,7 @@ namespace Yorget
             if (type == AppTypes.Url && !Uri.TryCreate(SourceBox.Text.Trim(), UriKind.Absolute, out _)) { SourceBox.Focus(); Flash(SourceBox); return; }
 
             entry.Name = NameBox.Text.Trim();
-            entry.Category = string.IsNullOrWhiteSpace(CategoryBox.Text) ? "سایر" : CategoryBox.Text.Trim();
+            entry.Category = ResolveCategory(CategoryBox.Text);
             entry.Type = type;
             entry.Source = type == AppTypes.Gpu ? null : SourceBox.Text.Trim();
             entry.Args = (type == AppTypes.Local || type == AppTypes.Url) && !string.IsNullOrWhiteSpace(ArgsBox.Text) ? ArgsBox.Text.Trim() : null;

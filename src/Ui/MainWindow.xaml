@@ -150,8 +150,8 @@
                     <local:LIcon Kind="{Binding Icon}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Center"/>
                   </Border>
                   <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
-                    <TextBlock Text="{Binding Subtitle}" FontSize="12.5" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                    <TextBlock Text="{Binding Name}" FlowDirection="{Binding NameFlow}" TextAlignment="{Binding NameAlign}" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Subtitle}" FlowDirection="{Binding SubFlow}" TextAlignment="{Binding SubAlign}" FontSize="12.5" Foreground="{DynamicResource Text2}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                   </StackPanel>
                   <StackPanel x:Name="Status" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,8,0">
                     <Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" Margin="0,1,8,0"/>
