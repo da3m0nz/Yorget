@@ -63,6 +63,7 @@ jobs:
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Force docs/screenshots | Out-Null
           Remove-Item docs/screenshots/*.png -ErrorAction SilentlyContinue
           Copy-Item shots/*.png docs/screenshots/
           git config user.name "github-actions[bot]"
