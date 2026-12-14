@@ -506,7 +506,7 @@ namespace Yorget
 
         void OnClosing(object sender, CancelEventArgs e)
         {
-            if (!running) return;
+            if (!running || demo) return;
             if (!Dialog.Confirm(this, "نصب در حال انجام است", "اگر خارج شوید، برنامه‌ای که در حال نصب است ممکن است ناقص بماند.", "خروج"))
                 e.Cancel = true;
         }

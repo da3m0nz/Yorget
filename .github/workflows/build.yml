@@ -41,6 +41,7 @@ jobs:
           Remove-Item "dist/Yorget/yorget.json"
 
       - name: Screenshots
+        timeout-minutes: 3
         shell: pwsh
         run: |
           $p = Start-Process -FilePath "dist/Yorget/Yorget.exe" -ArgumentList "--screenshot", "$pwd/shots" -PassThru -Wait
@@ -53,6 +54,7 @@ jobs:
           path: dist/Yorget/
 
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: screenshots
           path: shots/

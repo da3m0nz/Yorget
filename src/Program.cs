@@ -19,13 +19,14 @@ namespace Yorget
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
 
             var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
+            int shot = Array.IndexOf(args, "--screenshot");
             app.DispatcherUnhandledException += (s, e) =>
             {
-                MessageBox.Show(e.Exception.ToString(), "Yorget", MessageBoxButton.OK, MessageBoxImage.Error);
                 e.Handled = true;
+                if (shot >= 0) { Console.Error.WriteLine(e.Exception); app.Shutdown(1); return; }
+                MessageBox.Show(e.Exception.ToString(), "Yorget", MessageBoxButton.OK, MessageBoxImage.Error);
             };
 
-            int shot = Array.IndexOf(args, "--screenshot");
             if (shot >= 0)
             {
                 var dir = shot + 1 < args.Length ? args[shot + 1] : "screenshots";
