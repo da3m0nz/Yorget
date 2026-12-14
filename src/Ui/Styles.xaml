@@ -324,8 +324,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="ProgressBar">
           <Grid>
-            <Border x:Name="PART_Track" CornerRadius="2" Background="{DynamicResource Chip}"/>
-            <Border x:Name="PART_Indicator" CornerRadius="2" Background="{DynamicResource Primary}" HorizontalAlignment="Left"/>
+            <Border x:Name="PART_Track" CornerRadius="0" Background="{DynamicResource Chip}"/>
+            <Border x:Name="PART_Indicator" CornerRadius="0" Background="{DynamicResource Primary}" HorizontalAlignment="Left"/>
           </Grid>
         </ControlTemplate>
       </Setter.Value>

@@ -272,7 +272,7 @@ namespace Yorget
             foreach (var n in nav)
             {
                 var r = n.Category == null ? rows : rows.Where(x => (x.Entry.Category ?? "سایر") == n.Category).ToList();
-                n.Count = Fa.N(r.Count(x => x.IsSelected)) + "/" + Fa.N(r.Count);
+                n.Count = Fa.N(r.Count(x => x.IsSelected)) + " از " + Fa.N(r.Count);
             }
             var scope = currentCategory == null ? rows : rows.Where(x => (x.Entry.Category ?? "سایر") == currentCategory).ToList();
             CountText.Text = $"{Fa.N(scope.Count(x => x.IsSelected))} از {Fa.N(scope.Count)} انتخاب شده";

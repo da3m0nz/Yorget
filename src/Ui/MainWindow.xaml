@@ -94,26 +94,28 @@
     </Border>
 
     <!-- footer -->
-    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Hairline}" BorderThickness="0,1,0,0" Padding="24,0" Height="68">
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Hairline}" BorderThickness="0,1,0,0" Height="68">
       <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-          <TextBlock x:Name="FooterText" Style="{StaticResource T.Body}" TextTrimming="CharacterEllipsis"/>
-          <TextBlock x:Name="FooterSub" Style="{StaticResource T.Meta}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-          <ProgressBar x:Name="Progress" Style="{StaticResource Progress}" Margin="0,8,0,0" MaxWidth="420" HorizontalAlignment="Stretch" Visibility="Collapsed"/>
-        </StackPanel>
-        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-          <Button x:Name="LogButton" Style="{StaticResource Btn.Ghost}" Content="گزارش" Height="36" Padding="12,0" Margin="0,0,8,0"/>
-          <Button x:Name="StopButton" Style="{StaticResource Btn.Secondary}" Content="توقف" Height="36" Margin="0,0,8,0" Visibility="Collapsed"/>
-          <Button x:Name="InstallButton" Style="{StaticResource Btn.Primary}">
-            <StackPanel Orientation="Horizontal">
-              <local:LIcon Kind="download" Size="16"/>
-              <TextBlock x:Name="InstallText" Text="نصب" Margin="8,0,0,0" VerticalAlignment="Center"/>
-            </StackPanel>
-          </Button>
-        </StackPanel>
+        <ProgressBar x:Name="Progress" Style="{StaticResource Progress}" Height="2" VerticalAlignment="Top" Margin="0,-1,0,0" Visibility="Collapsed"/>
+        <Grid Margin="24,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+            <TextBlock x:Name="FooterText" Style="{StaticResource T.Body}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="FooterSub" Style="{StaticResource T.Meta}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="LogButton" Style="{StaticResource Btn.Ghost}" Content="گزارش" Height="36" Padding="12,0" Margin="0,0,8,0"/>
+            <Button x:Name="StopButton" Style="{StaticResource Btn.Secondary}" Content="توقف" Height="36" Padding="16,0" Visibility="Collapsed"/>
+            <Button x:Name="InstallButton" Style="{StaticResource Btn.Primary}">
+              <StackPanel Orientation="Horizontal">
+                <local:LIcon Kind="download" Size="16"/>
+                <TextBlock x:Name="InstallText" Text="نصب" Margin="8,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
       </Grid>
     </Border>
 

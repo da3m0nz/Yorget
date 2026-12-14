@@ -105,6 +105,8 @@ namespace Yorget
             using (var dc = dv.RenderOpen())
             {
                 dc.DrawRectangle(w.Background, null, new Rect(0, 0, width, height));
+                // the window mirrors RTL content itself; a VisualBrush of the content does not
+                if (w.FlowDirection == FlowDirection.RightToLeft) dc.PushTransform(new MatrixTransform(-1, 0, 0, 1, width, 0));
                 dc.DrawRectangle(new VisualBrush(root) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, new Rect(0, 0, width, height));
             }
             var bmp = new RenderTargetBitmap((int)(width * scale), (int)(height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
