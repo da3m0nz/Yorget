@@ -16,15 +16,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --locked
+
       - name: Build
-        run: dotnet build src/Yorget.csproj -c Release
+        run: cargo build --release --locked
 
       - name: Package
         shell: pwsh
         run: |
           $d = "dist/Yorget"
           New-Item -ItemType Directory -Force "$d/Installers/Drivers" | Out-Null
-          Copy-Item src/bin/Release/Yorget.exe, src/bin/Release/Yorget.exe.config $d
+          Copy-Item target/release/yorget.exe "$d/Yorget.exe"
           Copy-Item Installers/README.txt "$d/Installers/"
           Copy-Item docs/راهنما.txt $d
           Compress-Archive -Path $d -DestinationPath dist/Yorget.zip -Force
@@ -43,10 +48,12 @@ jobs:
       - name: Screenshots
         timeout-minutes: 3
         shell: pwsh
+        env:
+          ICED_BACKEND: tiny-skia
         run: |
           $p = Start-Process -FilePath "dist/Yorget/Yorget.exe" -ArgumentList "--screenshot", "$pwd/shots" -PassThru -Wait
           Get-ChildItem shots
-          if (Test-Path shots/error.txt) { Get-Content shots/error.txt; throw "screenshot mode failed" }
+          if ((Get-ChildItem shots/*.png).Count -ne 6) { throw "expected 6 screenshots" }
 
       - uses: actions/upload-artifact@v7
         with:

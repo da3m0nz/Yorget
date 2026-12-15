@@ -5,7 +5,7 @@
 <div dir="rtl">
 
 **نصب خودکار برنامه‌ها بعد از نصب ویندوز.**
-برنامه‌ها را یک بار انتخاب کنید؛ بعد از هر نصب ویندوز فقط Yorget را اجرا کنید و «نصب موارد انتخاب‌شده» را بزنید.
+برنامه‌ها را یک بار انتخاب کنید؛ بعد از هر نصب ویندوز فقط Yorget را اجرا کنید و دکمه «نصب» را بزنید.
 
 ![Yorget](docs/screenshots/light.png)
 
@@ -16,6 +16,7 @@
 ![افزودن برنامه](docs/screenshots/add-app-light.png)
 ![حالت تاریک](docs/screenshots/dark.png)
 ![در حال نصب، حالت تاریک](docs/screenshots/installing-dark.png)
+![افزودن برنامه، حالت تاریک](docs/screenshots/add-app-dark.png)
 
 </details>
 
@@ -33,7 +34,7 @@
 - پکیج کامل **Visual C++ 2005 تا 2022**، DirectX و ‎.NET Desktop Runtime
 - لیست شما در `yorget.json` کنار برنامه ذخیره می‌شود؛ یک بار تنظیم، برای همیشه
 - برنامه‌هایی که از قبل نصب‌اند رد می‌شوند؛ اجرای دوباره بی‌خطر است
-- بدون نیاز به نصب پیش‌نیاز؛ روی ویندوز ۱۰ و ۱۱ تازه‌نصب اجرا می‌شود
+- یک فایل exe مستقل، بدون نیاز به نصب پیش‌نیاز؛ روی ویندوز ۱۰ و ۱۱ تازه‌نصب اجرا می‌شود
 - حالت روشن و تاریک (همراه با تنظیم ویندوز)، جستجو در لیست، جستجوی winget داخل برنامه
 
 ## ساختار پوشه
@@ -54,12 +55,26 @@ Yorget/
 
 ## Build
 
+Yorget is written in **Rust** with [iced](https://iced.rs) (one self-contained `Yorget.exe`, no runtime to install).
+
 ```bash
-dotnet build src/Yorget.csproj -c Release
+cargo build --release      # target/release/yorget.exe
+cargo test
 ```
 
-Targets .NET Framework 4.8 (preinstalled on Windows 10/11), WPF UI loaded from embedded XAML, requires administrator.
-`Yorget.exe --screenshot <dir>` renders the README screenshots (CI does this on every push).
+- Windows-only parts (winget, registry, GPU detection) are behind `cfg(windows)`, so the UI also builds and runs on Linux for development.
+- `build.rs` embeds the icon and a manifest that asks for administrator rights.
+- `yorget --screenshot <dir>` renders the README screenshots. CI does this on every push and commits them to `docs/screenshots`.
+
+| File | What it does |
+|---|---|
+| `src/main.rs` | Entry point, window settings, screenshot mode |
+| `src/app.rs` | State, messages, update and view (RTL layout) |
+| `src/theme.rs` | Colors, fonts, widget styles |
+| `src/config.rs` | `yorget.json` model, defaults, categories |
+| `src/installer.rs` | winget / file / URL / command / GPU install engine |
+| `src/gpu.rs` | Graphics card detection |
+| `src/winget_table.rs` | Parsing `winget search` output |
 
 Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (OFL 1.1). Icons: [Lucide](https://lucide.dev) (ISC).
 Pushing a tag `v*` builds on GitHub Actions and publishes `Yorget.zip` as a release.
