@@ -93,6 +93,9 @@ impl AppEntry {
 pub struct Config {
     #[serde(default = "one")]
     pub version: u32,
+    /// Which default list this one has seen (see `add_new_defaults`).
+    #[serde(default)]
+    pub defaults: u32,
     #[serde(default)]
     pub apps: Vec<AppEntry>,
 }
@@ -278,30 +281,42 @@ fn w(cat: &str, name: &str, ids: &str, selected: bool) -> AppEntry {
     }
 }
 
+/// Bump when the default list gains apps: existing lists get the new ones
+/// (unticked) once, see `add_new_defaults`.
+pub const DEFAULTS_VERSION: u32 = 2;
+
 pub fn defaults() -> Config {
     const DRV: &str = "۱. درایورها";
     const RT: &str = "۲. پیش‌نیازها (Runtime)";
-    const WEB: &str = "۳. مرورگر و اینترنت";
-    const TOOLS: &str = "۴. ابزارها";
-    const MEDIA: &str = "۵. چندرسانه‌ای";
-    const OTHER: &str = "۶. سایر";
+    const WEB: &str = "۳. مرورگرها";
+    const NET: &str = "۴. اینترنت و دانلود";
+    const CHAT: &str = "۵. پیام‌رسان و تماس";
+    const DOCS: &str = "۶. اسناد و آفیس";
+    const MEDIA: &str = "۷. چندرسانه‌ای";
+    const IMG: &str = "۸. عکس و طراحی";
+    const TOOLS: &str = "۹. ابزارها";
+    const SEC: &str = "۱۰. امنیت";
+    const GAME: &str = "۱۱. بازی";
+    const DEV: &str = "۱۲. برنامه‌نویسی";
 
     let vc: Vec<String> = ["2005", "2008", "2010", "2012", "2013", "2015+"]
         .iter()
         .flat_map(|v| [format!("Microsoft.VCRedist.{v}.x86"), format!("Microsoft.VCRedist.{v}.x64")])
         .collect();
+    let other = |name: &str, cat: &str, kind: AppType, source: Option<&str>, selected: bool| AppEntry {
+        name: name.into(),
+        category: cat.into(),
+        kind,
+        source: source.map(Into::into),
+        args: None,
+        selected,
+    };
 
     Config {
         version: 1,
+        defaults: DEFAULTS_VERSION,
         apps: vec![
-            AppEntry {
-                name: "درایور کارت گرافیک (تشخیص خودکار NVIDIA / AMD / Intel)".into(),
-                category: DRV.into(),
-                kind: AppType::Gpu,
-                source: None,
-                args: None,
-                selected: true,
-            },
+            other("درایور کارت گرافیک (تشخیص خودکار NVIDIA / AMD / Intel)", DRV, AppType::Gpu, None, true),
             w(RT, "Microsoft Visual C++ (پکیج کامل 2005 تا 2022)", &vc.join(" "), true),
             w(RT, "DirectX End-User Runtime", "Microsoft.DirectX", true),
             w(
@@ -310,55 +325,158 @@ pub fn defaults() -> Config {
                 "Microsoft.DotNet.DesktopRuntime.8 Microsoft.DotNet.DesktopRuntime.9 Microsoft.DotNet.DesktopRuntime.10",
                 true,
             ),
-            AppEntry {
-                name: ".NET Framework 3.5 (فعال‌سازی از ویندوز)".into(),
-                category: RT.into(),
-                kind: AppType::Command,
-                source: Some("DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /NoRestart".into()),
-                args: None,
-                selected: true,
-            },
+            other(
+                ".NET Framework 3.5 (فعال‌سازی از ویندوز)",
+                RT,
+                AppType::Command,
+                Some("DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /NoRestart"),
+                true,
+            ),
             w(RT, "Microsoft XNA Framework 4.0", "Microsoft.XNARedist", false),
             w(RT, "Java Runtime (Oracle)", "Oracle.JavaRuntimeEnvironment", false),
             w(WEB, "Google Chrome", "Google.Chrome", true),
             w(WEB, "Mozilla Firefox", "Mozilla.Firefox", false),
-            w(WEB, "Free Download Manager", "SoftDeluxe.FreeDownloadManager", true),
-            AppEntry {
-                name: "NetMod".into(),
-                category: WEB.into(),
-                kind: AppType::Local,
-                source: Some(r"Installers\NetMod.exe".into()),
-                args: None,
-                selected: true,
-            },
-            w(WEB, "Telegram Desktop", "Telegram.TelegramDesktop", false),
-            w(WEB, "AnyDesk", "AnyDesk.AnyDesk", false),
-            AppEntry {
-                name: "کیبورد فارسی (Persian Layout)".into(),
-                category: TOOLS.into(),
-                kind: AppType::Keyboard,
-                source: None,
-                args: None,
-                selected: true,
-            },
-            w(TOOLS, "7-Zip", "7zip.7zip", true),
-            w(TOOLS, "WinRAR", "RARLab.WinRAR", false),
-            w(TOOLS, "Notepad++", "Notepad++.Notepad++", false),
-            w(TOOLS, "Sumatra PDF", "SumatraPDF.SumatraPDF", false),
-            w(TOOLS, "PowerToys", "Microsoft.PowerToys", false),
+            w(WEB, "Brave", "Brave.Brave", false),
+            w(WEB, "Opera", "Opera.Opera", false),
+            w(NET, "Free Download Manager", "SoftDeluxe.FreeDownloadManager", true),
+            w(NET, "Internet Download Manager (IDM)", "Tonec.InternetDownloadManager", false),
+            other("NetMod", NET, AppType::Local, Some(r"Installers\NetMod.exe"), true),
+            w(NET, "v2rayN", "2dust.v2rayN", false),
+            w(NET, "Hiddify", "Hiddify.Next", false),
+            w(NET, "qBittorrent", "qBittorrent.qBittorrent", false),
+            w(NET, "Google Drive", "Google.GoogleDrive", false),
+            w(NET, "AnyDesk", "AnyDesk.AnyDesk", false),
+            w(CHAT, "Telegram Desktop", "Telegram.TelegramDesktop", false),
+            w(CHAT, "Discord", "Discord.Discord", false),
+            w(CHAT, "Zoom", "Zoom.Zoom", false),
+            w(CHAT, "Microsoft Teams", "Microsoft.Teams", false),
+            w(DOCS, "LibreOffice", "TheDocumentFoundation.LibreOffice", false),
+            w(DOCS, "ONLYOFFICE", "ONLYOFFICE.DesktopEditors", false),
+            w(DOCS, "Sumatra PDF", "SumatraPDF.SumatraPDF", false),
+            w(DOCS, "Adobe Acrobat Reader", "Adobe.Acrobat.Reader.64-bit", false),
+            w(DOCS, "Notepad++", "Notepad++.Notepad++", false),
+            w(DOCS, "Obsidian", "Obsidian.Obsidian", false),
             w(MEDIA, "VLC Media Player", "VideoLAN.VLC", true),
             w(MEDIA, "PotPlayer", "Daum.PotPlayer", false),
+            w(MEDIA, "MPC-HC", "clsid2.mpc-hc", false),
             w(MEDIA, "K-Lite Codec Pack (Standard)", "CodecGuide.K-LiteCodecPack.Standard", false),
-            w(OTHER, "Steam", "Valve.Steam", false),
-            w(OTHER, "Discord", "Discord.Discord", false),
-            w(OTHER, "Visual Studio Code", "Microsoft.VisualStudioCode", false),
+            w(MEDIA, "Spotify", "Spotify.Spotify", false),
+            w(MEDIA, "AIMP", "AIMP.AIMP", false),
+            w(MEDIA, "foobar2000", "PeterPawlowski.foobar2000", false),
+            w(MEDIA, "OBS Studio", "OBSProject.OBSStudio", false),
+            w(MEDIA, "HandBrake", "HandBrake.HandBrake", false),
+            w(IMG, "IrfanView", "IrfanSkiljan.IrfanView", false),
+            w(IMG, "ImageGlass", "DuongDieuPhap.ImageGlass", false),
+            w(IMG, "ShareX", "ShareX.ShareX", false),
+            w(IMG, "Greenshot", "Greenshot.Greenshot", false),
+            w(IMG, "Paint.NET", "dotPDN.PaintDotNet", false),
+            w(IMG, "GIMP", "GIMP.GIMP.3", false),
+            w(IMG, "Krita", "KDE.Krita", false),
+            w(IMG, "Inkscape", "Inkscape.Inkscape", false),
+            other("کیبورد فارسی (Persian Layout)", TOOLS, AppType::Keyboard, None, true),
+            w(TOOLS, "7-Zip", "7zip.7zip", true),
+            w(TOOLS, "WinRAR", "RARLab.WinRAR", false),
+            w(TOOLS, "PowerToys", "Microsoft.PowerToys", false),
+            w(TOOLS, "Everything (جستجوی سریع فایل)", "voidtools.Everything", false),
+            w(TOOLS, "TeraCopy", "CodeSector.TeraCopy", false),
+            w(TOOLS, "Revo Uninstaller", "RevoUninstaller.RevoUninstaller", false),
+            w(TOOLS, "Rufus (فلش بوتیبل)", "Rufus.Rufus", false),
+            w(TOOLS, "CPU-Z", "CPUID.CPU-Z", false),
+            w(TOOLS, "HWiNFO", "REALiX.HWiNFO", false),
+            w(TOOLS, "CrystalDiskInfo", "CrystalDewWorld.CrystalDiskInfo", false),
+            w(TOOLS, "EarTrumpet (صدای جدا برای هر برنامه)", "File-New-Project.EarTrumpet", false),
+            w(SEC, "Malwarebytes", "Malwarebytes.Malwarebytes", false),
+            w(SEC, "Bitwarden", "Bitwarden.Bitwarden", false),
+            w(SEC, "KeePassXC", "KeePassXCTeam.KeePassXC", false),
+            w(GAME, "Steam", "Valve.Steam", false),
+            w(GAME, "Epic Games Launcher", "EpicGames.EpicGamesLauncher", false),
+            w(GAME, "EA app", "ElectronicArts.EADesktop", false),
+            w(GAME, "Ubisoft Connect", "Ubisoft.Connect", false),
+            w(GAME, "GOG Galaxy", "GOG.Galaxy", false),
+            w(GAME, "MSI Afterburner", "Guru3D.Afterburner", false),
+            w(DEV, "Visual Studio Code", "Microsoft.VisualStudioCode", false),
+            w(DEV, "Git", "Git.Git", false),
+            w(DEV, "Python 3", "Python.Python.3.15", false),
+            w(DEV, "Node.js (LTS)", "OpenJS.NodeJS.LTS", false),
+            w(DEV, "Windows Terminal", "Microsoft.WindowsTerminal", false),
+            w(DEV, "Docker Desktop", "Docker.DockerDesktop", false),
         ],
     }
+}
+
+/// True when `a` and `b` install the same thing.
+fn same_app(a: &AppEntry, b: &AppEntry) -> bool {
+    if a.kind != b.kind {
+        return a.name.trim() == b.name.trim();
+    }
+    match a.kind {
+        AppType::Gpu | AppType::Keyboard => true,
+        AppType::Winget => {
+            let ids: Vec<String> = a.ids().iter().map(|s| s.to_lowercase()).collect();
+            b.ids().iter().any(|id| ids.contains(&id.to_lowercase())) || a.name.trim() == b.name.trim()
+        }
+        _ => a.source().trim().eq_ignore_ascii_case(b.source().trim()) || a.name.trim() == b.name.trim(),
+    }
+}
+
+/// Adds default apps that a list saved by an older Yorget does not have yet,
+/// unticked, once per `DEFAULTS_VERSION`. A new app goes into the list's own
+/// category of the same name when there is one. Returns how many were added.
+pub fn add_new_defaults(cfg: &mut Config) -> usize {
+    if cfg.defaults >= DEFAULTS_VERSION {
+        return 0;
+    }
+    let mut added = 0;
+    for mut d in defaults().apps {
+        if cfg.apps.iter().any(|a| same_app(a, &d)) {
+            continue;
+        }
+        if let Some(c) = categories(cfg).into_iter().find(|c| strip_number(c) == strip_number(&d.category)) {
+            d.category = c;
+        }
+        d.selected = false;
+        cfg.apps.push(d);
+        added += 1;
+    }
+    cfg.defaults = DEFAULTS_VERSION;
+    added
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_defaults_are_added_once_and_unticked() {
+        let mut cfg = Config {
+            version: 1,
+            defaults: 0,
+            apps: vec![
+                w("۶. سایر", "Steam", "Valve.Steam", true),
+                w("۴. ابزارها", "My 7z", "7zip.7zip", false),
+            ],
+        };
+        let added = add_new_defaults(&mut cfg);
+        assert_eq!(added, defaults().apps.len() - 2);
+        assert_eq!(cfg.defaults, DEFAULTS_VERSION);
+        assert!(cfg.apps[2..].iter().all(|a| !a.selected));
+        // the list's own "۴. ابزارها" is reused, not a second "ابزارها"
+        let winrar = cfg.apps.iter().find(|a| a.source() == "RARLab.WinRAR").unwrap();
+        assert_eq!(winrar.category, "۴. ابزارها");
+        assert_eq!(add_new_defaults(&mut cfg), 0);
+        assert_eq!(add_new_defaults(&mut defaults()), 0);
+    }
+
+    #[test]
+    fn default_ids_are_unique() {
+        let cfg = defaults();
+        let mut ids: Vec<String> = cfg.apps.iter().flat_map(|a| a.ids()).map(str::to_lowercase).collect();
+        let n = ids.len();
+        ids.sort();
+        ids.dedup();
+        assert_eq!(ids.len(), n);
+        assert_eq!(categories(&cfg).last().map(|c| strip_number(c)), Some("برنامه‌نویسی"));
+    }
 
     #[test]
     fn roundtrip_defaults() {
@@ -395,10 +513,11 @@ mod tests {
         let cfg = defaults();
         let cats = categories(&cfg);
         assert_eq!(cats.first().unwrap(), "۱. درایورها");
-        assert_eq!(cats.last().unwrap(), "۶. سایر");
-        assert_eq!(resolve_category(&cats, "ابزارها"), "۴. ابزارها");
-        assert_eq!(resolve_category(&cats, "بازی"), "۷. بازی");
-        assert_eq!(resolve_category(&cats, "  "), "۶. سایر");
+        assert_eq!(cats.len(), 12);
+        assert_eq!(cats.last().unwrap(), "۱۲. برنامه‌نویسی");
+        assert_eq!(resolve_category(&cats, "ابزارها"), "۹. ابزارها");
+        assert_eq!(resolve_category(&cats, "بازی"), "۱۱. بازی");
+        assert_eq!(resolve_category(&cats, "  "), "۱۳. سایر");
     }
 
     #[test]

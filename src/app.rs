@@ -162,9 +162,17 @@ impl App {
                 c
             }
         };
+        let mut cfg = cfg;
+        let added = config::add_new_defaults(&mut cfg);
+        if added > 0 {
+            let _ = config::save(&cfg);
+        }
         let mut app = Self::with(cfg, dark, false);
         app.modal = modal;
         app.push_log(format!("لیست از این فایل خوانده شد: {}", config::config_path().display()));
+        if added > 0 {
+            app.push_log(format!("{} برنامه تازه به لیست پیش‌فرض اضافه شد (بدون تیک).", fa::num(added)));
+        }
         let detect = Task::perform(
             async {
                 tokio::task::spawn_blocking(|| {
@@ -670,7 +678,7 @@ impl App {
         let mut nav = Column::new().spacing(2);
         nav = nav.push(self.nav_item(Icon::Grid, "همه برنامه‌ها".into(), None));
         for c in config::categories(&self.cfg) {
-            nav = nav.push(self.nav_item(Icon::Folder, config::strip_number(&c).to_string(), Some(c.clone())));
+            nav = nav.push(self.nav_item(crate::icons::category_icon(&c), config::strip_number(&c).to_string(), Some(c.clone())));
         }
 
         let winget_ok = matches!(self.winget, Some(Some(_)));
@@ -1156,23 +1164,35 @@ impl App {
         }
 
         let cats = config::categories(&self.cfg);
-        let chips: Vec<Element<Message>> = cats
-            .iter()
-            .map(|c| {
-                let name = config::strip_number(c).to_string();
+        // iced wraps rows left to right, so RTL lines are split here, in reading
+        // order, by an estimate of each chip's width (12.5px Vazirmatn ≈ 5.6px a letter).
+        let mut chip_lines: Vec<Vec<Element<Message>>> = vec![Vec::new()];
+        let mut line_width = 0.0;
+        for c in &cats {
+            let name = config::strip_number(c).to_string();
+            let width = name.chars().count() as f32 * 5.6 + 16.0 + 6.0;
+            if line_width + width > 590.0 && line_width > 0.0 {
+                chip_lines.push(Vec::new());
+                line_width = 0.0;
+            }
+            line_width += width;
+            chip_lines.last_mut().unwrap().push(
                 button(container(text(name.clone()).size(12.5)).center_y(Length::Fill))
                     .on_press(Message::ECategory(name.clone()))
                     .padding([0, 8])
                     .height(26)
                     .style(th::chip(p, e.category.trim() == name))
-                    .into()
-            })
-            .collect();
+                    .into(),
+            );
+        }
+        let chips = chip_lines.into_iter().fold(Column::new().spacing(6), |col, line| {
+            col.push(container(Row::with_children(line.into_iter().rev()).spacing(6)).width(Length::Fill).align_right(Length::Fill))
+        });
         col = col
             .push(field_label("دسته", p))
             .push(text_input("سایر", &e.category).on_input(Message::ECategory).on_submit(Message::ESave).padding([8, 10]).size(14).align_x(iced::Right).style(th::input(p, false)))
             .push(space().height(8))
-            .push(container(Row::with_children(chips.into_iter().rev()).spacing(6).wrap()).width(Length::Fill).align_right(Length::Fill));
+            .push(chips);
 
         let footer = rtl(vec![
             space().width(Length::Fill).into(),
@@ -1235,7 +1255,7 @@ impl App {
                 if let Some(Modal::Edit(e)) = &mut self.modal {
                     e.name = "Telegram".into();
                     e.source = "Telegram".into();
-                    e.category = "مرورگر و اینترنت".into();
+                    e.category = "پیام‌رسان و تماس".into();
                     e.last_query = "Telegram".into();
                     e.results = Some(vec![
                         ("Telegram Desktop".into(), "Telegram.TelegramDesktop".into(), "6.3.4".into()),
