@@ -664,6 +664,7 @@ impl App {
             space().width(10).into(),
             text("یورگت").size(16).font(SEMIBOLD).color(p.text).into(),
         ])
+        .width(Length::Shrink)
         .align_y(Alignment::Center);
 
         let mut nav = Column::new().spacing(2);
@@ -712,7 +713,7 @@ impl App {
 
         container(
             column![
-                container(brand).padding(Padding { top: 18.0, bottom: 20.0, left: 8.0, right: 8.0 }),
+                container(brand).width(Length::Fill).align_x(iced::Right).padding(Padding { top: 18.0, bottom: 20.0, left: 8.0, right: 8.0 }),
                 label_right("دسته‌ها", p).padding(Padding { right: 8.0, bottom: 6.0, ..Padding::ZERO }),
                 scrollable(nav).height(Length::Fill).style(th::thin_scroll(p)),
                 system,
