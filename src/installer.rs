@@ -81,6 +81,7 @@ impl Engine {
             AppType::Url => self.install_url(e),
             AppType::Command => self.install_command(e),
             AppType::Gpu => self.install_gpu(),
+            AppType::Keyboard => crate::keyboard::install(&|s| self.l(s)),
         }
     }
 

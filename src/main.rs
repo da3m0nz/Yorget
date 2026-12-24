@@ -7,6 +7,7 @@ mod fa;
 mod gpu;
 mod icons;
 mod installer;
+mod keyboard;
 mod theme;
 mod winget_table;
 
@@ -15,6 +16,19 @@ use iced::{Size, Task};
 
 fn main() -> iced::Result {
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--install-keyboard") {
+        // Used by CI: install the Persian Layout without the window.
+        // Exit code 0 = installed or already installed, 1 = failed, 2 = not in this build.
+        if !keyboard::available() {
+            std::process::exit(2);
+        }
+        let log = |s: String| eprintln!("{s}");
+        let code = match keyboard::install(&log) {
+            installer::Outcome::Success | installer::Outcome::AlreadyInstalled => 0,
+            _ => 1,
+        };
+        std::process::exit(code);
+    }
     let shot_dir = args.iter().position(|a| a == "--screenshot").map(|i| {
         std::path::PathBuf::from(args.get(i + 1).cloned().unwrap_or_else(|| "screenshots".into()))
     });

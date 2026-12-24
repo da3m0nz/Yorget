@@ -1,0 +1,35 @@
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription",  "Persian Layout Keyboard Layout"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "kbdfapl"
+            VALUE "OriginalFilename", "kbdfapl.dll"
+            VALUE "ProductName",      "Persian Layout"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+/* Read by Windows through "Layout Display Name" = @%SystemRoot%\system32\kbdfapl.dll,-1000 */
+STRINGTABLE
+BEGIN
+    1000 "Persian Layout"
+    1100 "Persian (Iran)"
+    1200 "fa-IR"
+END

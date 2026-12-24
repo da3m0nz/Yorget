@@ -19,6 +19,7 @@ pub enum Icon {
     Trash,
     Check,
     Download,
+    Keyboard,
 }
 
 impl Icon {
@@ -38,6 +39,7 @@ impl Icon {
             Icon::Trash => include_bytes!("../assets/icons/trash-2.svg"),
             Icon::Check => include_bytes!("../assets/icons/check.svg"),
             Icon::Download => include_bytes!("../assets/icons/download.svg"),
+            Icon::Keyboard => include_bytes!("../assets/icons/keyboard.svg"),
         }
     }
 

@@ -8,3 +8,4 @@ Installers/*.msi
 Installers/Drivers/*.exe
 Installers/Drivers/*.msi
 yorget.json
+/keyboard/out/

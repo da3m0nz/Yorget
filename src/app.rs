@@ -406,6 +406,9 @@ impl App {
                 if k == AppType::Gpu && e.name.trim().is_empty() {
                     e.name = "درایور کارت گرافیک".into();
                 }
+                if k == AppType::Keyboard && e.name.trim().is_empty() {
+                    e.name = "کیبورد فارسی (Persian Layout)".into();
+                }
             }),
             Message::ESource(s) => self.with_edit(|e| { e.source = s; e.invalid = None; }),
             Message::EArgs(s) => self.with_edit(|e| e.args = s),
@@ -504,7 +507,7 @@ impl App {
             e.invalid = Some(Field::Name);
             return;
         }
-        let needs_source = e.kind != AppType::Gpu;
+        let needs_source = !matches!(e.kind, AppType::Gpu | AppType::Keyboard);
         let url_ok = e.kind != AppType::Url || e.source.trim().starts_with("http://") || e.source.trim().starts_with("https://");
         if needs_source && (e.source.trim().is_empty() || !url_ok) {
             e.invalid = Some(Field::Source);
@@ -1066,9 +1069,10 @@ impl App {
             AppType::Url => ("لینک دانلود", "https://example.com/setup.exe", "لینک مستقیم فایل exe یا msi. فایل هر بار دانلود و اجرا می‌شود."),
             AppType::Command => ("دستور", "DISM /Online /Enable-Feature /FeatureName:NetFx3 /All", "این دستور با cmd و دسترسی مدیر اجرا می‌شود."),
             AppType::Gpu => ("", "", "کارت گرافیک خودکار تشخیص داده می‌شود. اگر فایل درایوری که اسمش nvidia، amd یا intel دارد در پوشه Installers\\Drivers باشد، همان نصب می‌شود. وگرنه برای Intel ابزار رسمی Intel نصب و برای NVIDIA و AMD صفحه دانلود رسمی باز می‌شود."),
+            AppType::Keyboard => ("", "", "چیدمان کیبورد Persian Layout داخل خود یورگت است و فایل جداگانه لازم ندارد. بعد از نصب، از نوار زبان ویندوز یا با Win+Space انتخابش کنید. با Shift+Space نیم‌فاصله می‌زند."),
         };
 
-        if e.kind != AppType::Gpu {
+        if !matches!(e.kind, AppType::Gpu | AppType::Keyboard) {
             let input = text_input(placeholder, &e.source)
                 .on_input(Message::ESource)
                 .padding([8, 10])
@@ -1177,7 +1181,7 @@ impl App {
         ]);
         col = col.push(space().height(20)).push(footer);
 
-        container(scrollable(col.width(512)).style(th::thin_scroll(p)))
+        container(scrollable(col.width(600)).style(th::thin_scroll(p)))
             .padding(Padding { top: 22.0, bottom: 20.0, left: 24.0, right: 24.0 })
             .max_height(720)
             .style(th::card(p, 14.0))
@@ -1304,6 +1308,7 @@ fn icon_button<'a>(i: Icon, p: Palette, msg: Message) -> iced::widget::Button<'a
 fn subtitle(a: &AppEntry) -> String {
     match a.kind {
         AppType::Gpu => "تشخیص خودکار NVIDIA، AMD و Intel".into(),
+        AppType::Keyboard => "چیدمان Persian Layout، همراه یورگت".into(),
         AppType::Winget => {
             let ids = a.ids();
             if ids.len() > 2 {

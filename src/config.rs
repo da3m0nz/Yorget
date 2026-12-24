@@ -23,10 +23,12 @@ pub enum AppType {
     Command,
     /// Graphics driver: detected automatically.
     Gpu,
+    /// The Persian Layout keyboard, built into Yorget.
+    Keyboard,
 }
 
 impl AppType {
-    pub const ALL: [AppType; 5] = [AppType::Winget, AppType::Local, AppType::Url, AppType::Command, AppType::Gpu];
+    pub const ALL: [AppType; 6] = [AppType::Winget, AppType::Local, AppType::Url, AppType::Command, AppType::Gpu, AppType::Keyboard];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -35,6 +37,7 @@ impl AppType {
             AppType::Url => "لینک دانلود",
             AppType::Command => "دستور",
             AppType::Gpu => "درایور گرافیک",
+            AppType::Keyboard => "کیبورد فارسی",
         }
     }
 
@@ -46,6 +49,7 @@ impl AppType {
             AppType::Url => Icon::Link,
             AppType::Command => Icon::Terminal,
             AppType::Gpu => Icon::Monitor,
+            AppType::Keyboard => Icon::Keyboard,
         }
     }
 }
@@ -165,7 +169,7 @@ pub fn ensure_folders() {
     let _ = fs::create_dir_all(drivers_dir());
     let readme = installers_dir().join("README.txt");
     if !readme.exists() {
-        let text = "\u{feff}فایل نصبی برنامه‌هایی که در winget نیستند (مثل NetMod و کیبورد فارسی) را در همین پوشه بگذارید.\r\n\
+        let text = "\u{feff}فایل نصبی برنامه‌هایی که در winget نیستند (مثل NetMod) را در همین پوشه بگذارید.\r\n\
 مسیر هر فایل را در یورگت به شکل Installers\\نام-فایل.exe وارد کنید.\r\n\r\n\
 درایور کارت گرافیک را در پوشه Drivers بگذارید؛ اسم فایل باید شامل nvidia یا amd یا radeon یا intel باشد.\r\n";
         let _ = fs::write(readme, text);
@@ -330,10 +334,10 @@ pub fn defaults() -> Config {
             w(WEB, "Telegram Desktop", "Telegram.TelegramDesktop", false),
             w(WEB, "AnyDesk", "AnyDesk.AnyDesk", false),
             AppEntry {
-                name: "کیبورد فارسی".into(),
+                name: "کیبورد فارسی (Persian Layout)".into(),
                 category: TOOLS.into(),
-                kind: AppType::Local,
-                source: Some(r"Installers\PersianKeyboard.exe".into()),
+                kind: AppType::Keyboard,
+                source: None,
                 args: None,
                 selected: true,
             },

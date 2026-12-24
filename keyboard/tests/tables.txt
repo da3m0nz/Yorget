@@ -1,0 +1,83 @@
+flags 0x10000 nLgMax 0 cbLg 0 lig False
+vk2bit [(16, 1), (17, 2), (18, 4)] maxmod 2 modnum [0, 1, 2]
+-- table n=3 size=8
+  vk=31 attr=0 06f1 0021 f000
+  vk=32 attr=0 06f2 0040 f000
+  vk=33 attr=0 06f3 0023 f000
+  vk=34 attr=0 06f4 0024 f000
+  vk=35 attr=0 06f5 066a f000
+  vk=36 attr=0 06f6 005e f000
+  vk=37 attr=0 06f7 0026 f000
+  vk=38 attr=0 06f8 002a f000
+  vk=39 attr=0 06f9 0029 f000
+  vk=30 attr=0 06f0 0028 f000
+  vk=bd attr=0 002d 005f f000
+  vk=bb attr=0 003d 002b f000
+  vk=51 attr=0 0636 064b f000
+  vk=57 attr=0 0635 0652 f000
+  vk=45 attr=0 062b 064d f000
+  vk=52 attr=0 0642 066c f000
+  vk=54 attr=0 0641 060c f000
+  vk=59 attr=0 063a 061b f000
+  vk=55 attr=0 0639 066b f000
+  vk=49 attr=0 0647 005d f000
+  vk=4f attr=0 062e 005b f000
+  vk=50 attr=0 062d 005c f000
+  vk=db attr=0 062c 007d 001b
+  vk=dd attr=0 0686 007b 001d
+  vk=41 attr=0 0634 064e f000
+  vk=53 attr=0 0633 064f f000
+  vk=44 attr=0 06cc 0650 f000
+  vk=46 attr=0 0628 0651 f000
+  vk=47 attr=0 0644 0654 f000
+  vk=48 attr=0 0627 0622 f000
+  vk=4a attr=0 062a 0640 f000
+  vk=4b attr=0 0646 00bb f000
+  vk=4c attr=0 0645 00ab f000
+  vk=ba attr=0 06a9 003a f000
+  vk=de attr=0 06af 0022 f000
+  vk=c0 attr=0 00f7 00d7 f000
+  vk=dc attr=0 067e 007c 001c
+  vk=5a attr=0 0638 0629 f000
+  vk=58 attr=0 0637 064a f000
+  vk=43 attr=0 0632 0698 f000
+  vk=56 attr=0 0631 0624 f000
+  vk=42 attr=0 0630 0643 f000
+  vk=4e attr=0 062f 0623 f000
+  vk=4d attr=0 0626 0621 f000
+  vk=bc attr=0 0648 003e f000
+  vk=be attr=0 002e 003c f000
+  vk=bf attr=0 002f 061f f000
+  vk=20 attr=0 0020 200c 0020
+  vk=e2 attr=0 005c 007c f000
+  vk=6e attr=0 002e 002e f000
+  vk=08 attr=0 0008 0008 007f
+  vk=1b attr=0 001b 001b 001b
+  vk=0d attr=0 000d 000d 000a
+  vk=03 attr=0 0003 0003 0003
+  vk=00 attr=0 0000 0000 0000
+-- table n=2 size=6
+  vk=09 attr=0 0009 0009
+  vk=6b attr=0 002b 002b
+  vk=6f attr=0 002f 002f
+  vk=6a attr=0 002a 002a
+  vk=6d attr=0 002d 002d
+  vk=00 attr=0 0000 0000
+-- table n=1 size=4
+  vk=60 attr=0 0030
+  vk=61 attr=0 0031
+  vk=62 attr=0 0032
+  vk=63 attr=0 0033
+  vk=64 attr=0 0034
+  vk=65 attr=0 0035
+  vk=66 attr=0 0036
+  vk=67 attr=0 0037
+  vk=68 attr=0 0038
+  vk=69 attr=0 0039
+  vk=00 attr=0 0000
+VSCtoVK max 127 ['00ff', '001b', '0031', '0032', '0033', '0034', '0035', '0036', '0037', '0038', '0039', '0030', '00bd', '00bb', '0008', '0009', '0051', '0057', '0045', '0052', '0054', '0059', '0055', '0049', '004f', '0050', '00db', '00dd', '000d', '00a2', '0041', '0053', '0044', '0046', '0047', '0048', '004a', '004b', '004c', '00ba', '00de', '00c0', '00a0', '00dc', '005a', '0058', '0043', '0056', '0042', '004e', '004d', '00bc', '00be', '00bf', '01a1', '026a', '00a4', '0020', '0014', '0070', '0071', '0072', '0073', '0074', '0075', '0076', '0077', '0078', '0079', '0390', '0291', '0c24', '0c26', '0c21', '006d', '0c25', '0c0c', '0c27', '006b', '0c23', '0c28', '0c22', '0c2d', '0c2e', '002c', '00ff', '00e2', '007a', '007b', '000c', '00ee', '00f1', '00ea', '00f9', '00f5', '00f3', '00ff', '00ff', '00fb', '002f', '007c', '007d', '007e', '007f', '0080', '0081', '0082', '0083', '0084', '0085', '0086', '00ed', '00ff', '00e9', '00ff', '00c1', '00ff', '00ff', '0087', '00ff', '00ff', '00ff', '00ff', '00eb', '0009', '00ff', '00c2']
+E0 ['10:01b1', '19:01b0', '1d:01a3', '20:01ad', '21:01b7', '22:01b3', '24:01b2', '2e:01ae', '30:01af', '32:01ac', '35:016f', '37:012c', '38:01a5', '47:0124', '48:0126', '49:0121', '4b:0125', '4d:0127', '4f:0123', '50:0128', '51:0122', '52:012d', '53:012e', '5b:015b', '5c:015c', '5d:015d', '5f:015f', '65:01aa', '66:01ab', '67:01a8', '68:01a9', '69:01a7', '6a:01a6', '6b:01b6', '6c:01b4', '6d:01b5', '1c:010d', '46:0103']
+E1 ['1d:0013']
+names ['01=Esc', '0e=Backspace', '0f=Tab', '1c=Enter', '1d=Ctrl', '2a=Shift', '36=Right Shift', '37=Num *', '38=Alt', '39=Space', '3a=Caps Lock', '3b=F1', '3c=F2', '3d=F3', '3e=F4', '3f=F5', '40=F6', '41=F7', '42=F8', '43=F9', '44=F10', '45=Pause', '46=Scroll Lock', '47=Num 7', '48=Num 8', '49=Num 9', '4a=Num -', '4b=Num 4', '4c=Num 5', '4d=Num 6', '4e=Num +', '4f=Num 1', '50=Num 2', '51=Num 3', '52=Num 0', '53=Num Del', '54=Sys Req', '57=F11', '58=F12', '7c=F13', '7d=F14', '7e=F15', '7f=F16', '80=F17', '81=F18', '82=F19', '83=F20', '84=F21', '85=F22', '86=F23', '87=F24']
+namesExt ['1c=Num Enter', '1d=Right Ctrl', '35=Num /', '37=Prnt Scrn', '38=Right Alt', '45=Num Lock', '46=Break', '47=Home', '48=Up', '49=Page Up', '4b=Left', '4d=Right', '4f=End', '50=Down', '51=Page Down', '52=Insert', '53=Delete', '54=<00>', '56=Help', '5b=Left Windows', '5c=Right Windows', '5d=Application']
+namesDead [] deadkeys 0

@@ -9,6 +9,12 @@ Windows app that installs a saved list of programs after a fresh Windows install
 - Windows-only code goes behind `cfg(windows)` so the app still builds and runs on Linux.
 - HTTP uses ureq with native-tls (SChannel on Windows); avoid adding crates that need a C toolchain.
 
+## Persian Layout keyboard
+
+`keyboard/` holds the source of the Persian Layout keyboard (C, built with MSVC in CI by `keyboard/build-all.cmd`; `make -C keyboard` with mingw on Linux). `build.rs` embeds `keyboard/out/{x64,arm64,wow64}/kbdfapl.dll` when present; `src/keyboard.rs` installs it (AppType::Keyboard, `yorget --install-keyboard`).
+- The tables must stay identical to `keyboard/tests/tables.txt`; `keyboard/tests/compare.py` checks a built DLL, `keyboard/tests/typing.ps1` checks the installed layout on Windows.
+- No author or third-party names in the layout, its resources or its docs.
+
 ## Screenshots
 
 `yorget --screenshot <dir>` writes six PNGs (light/dark × idle/installing/add-app).

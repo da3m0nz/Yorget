@@ -1,4 +1,5 @@
 fn main() {
+    embed_keyboard();
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut res = winresource::WindowsResource::new();
         res.set_icon("assets/yorget.ico");
@@ -26,4 +27,22 @@ fn main() {
             println!("cargo:warning=icon/manifest not embedded: {e}");
         }
     }
+}
+
+/// Writes keyboard_dlls.rs with the layout DLLs that keyboard/out holds
+/// (built by keyboard/build.cmd in CI, or keyboard/Makefile with mingw).
+fn embed_keyboard() {
+    let root = std::path::PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    let mut code = String::new();
+    for (name, dir) in [("X64", "x64"), ("ARM64", "arm64"), ("WOW64", "wow64")] {
+        let path = root.join("keyboard").join("out").join(dir).join("kbdfapl.dll");
+        println!("cargo:rerun-if-changed={}", path.display());
+        if path.is_file() {
+            code += &format!("pub const {name}: Option<&[u8]> = Some(include_bytes!({:?}));\n", path.display().to_string());
+        } else {
+            code += &format!("pub const {name}: Option<&[u8]> = None;\n");
+        }
+    }
+    let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("keyboard_dlls.rs");
+    std::fs::write(out, code).unwrap();
 }

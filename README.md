@@ -45,7 +45,6 @@ Yorget/
 ├── yorget.json          ← لیست شما (خودکار ساخته می‌شود)
 └── Installers/
     ├── NetMod.exe       ← فایل‌های نصبی خودتان
-    ├── PersianKeyboard.exe
     └── Drivers/         ← درایور گرافیک (اسم فایل شامل nvidia / amd / intel)
 ```
 
@@ -63,7 +62,7 @@ cargo test
 ```
 
 - Windows-only parts (winget, registry, GPU detection) are behind `cfg(windows)`, so the UI also builds and runs on Linux for development.
-- `build.rs` embeds the icon and a manifest that asks for administrator rights.
+- `build.rs` embeds the icon, a manifest that asks for administrator rights, and the Persian Layout keyboard DLLs from `keyboard/out/` when they are built (see [keyboard/README.md](keyboard/README.md); CI builds them with MSVC).
 - `yorget --screenshot <dir>` renders the README screenshots. CI does this on every push and commits them to `docs/screenshots`.
 
 | File | What it does |
@@ -74,6 +73,8 @@ cargo test
 | `src/config.rs` | `yorget.json` model, defaults, categories |
 | `src/installer.rs` | winget / file / URL / command / GPU install engine |
 | `src/gpu.rs` | Graphics card detection |
+| `src/keyboard.rs` | Installs the built-in Persian Layout keyboard |
+| `keyboard/` | Source of the Persian Layout keyboard (C) and its checks |
 | `src/winget_table.rs` | Parsing `winget search` output |
 
 Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (OFL 1.1). Icons: [Lucide](https://lucide.dev) (ISC).
