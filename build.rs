@@ -2,8 +2,8 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut res = winresource::WindowsResource::new();
         res.set_icon("assets/yorget.ico");
-        res.set("ProductName", "Yorget");
-        res.set("FileDescription", "Yorget");
+        res.set("ProductName", "یورگت");
+        res.set("FileDescription", "یورگت");
         res.set_manifest(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">

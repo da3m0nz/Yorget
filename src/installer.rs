@@ -146,7 +146,7 @@ impl Engine {
     pub fn install_file(&self, path: &Path, args: &str) -> Outcome {
         if !path.is_file() {
             self.l(format!("    فایل پیدا نشد: {}", path.display()));
-            self.l("    فایل نصبی را در پوشه Installers کنار Yorget بگذارید.");
+            self.l("    فایل نصبی را در پوشه Installers کنار یورگت بگذارید.");
             return Outcome::Failed;
         }
         let p = path.display().to_string();

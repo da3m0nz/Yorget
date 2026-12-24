@@ -166,7 +166,7 @@ pub fn ensure_folders() {
     let readme = installers_dir().join("README.txt");
     if !readme.exists() {
         let text = "\u{feff}فایل نصبی برنامه‌هایی که در winget نیستند (مثل NetMod و کیبورد فارسی) را در همین پوشه بگذارید.\r\n\
-مسیر هر فایل را در Yorget به شکل Installers\\نام-فایل.exe وارد کنید.\r\n\r\n\
+مسیر هر فایل را در یورگت به شکل Installers\\نام-فایل.exe وارد کنید.\r\n\r\n\
 درایور کارت گرافیک را در پوشه Drivers بگذارید؛ اسم فایل باید شامل nvidia یا amd یا radeon یا intel باشد.\r\n";
         let _ = fs::write(readme, text);
     }

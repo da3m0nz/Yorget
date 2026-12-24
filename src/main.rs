@@ -36,7 +36,7 @@ fn main() -> iced::Result {
     let icon = iced::window::icon::from_file_data(include_bytes!("../assets/yorget-64.png"), None).ok();
 
     iced::application(boot, App::update, App::view)
-        .title("Yorget")
+        .title("یورگت")
         .theme(App::theme)
         .subscription(App::subscription)
         .font(theme::FONT_REGULAR_BYTES)

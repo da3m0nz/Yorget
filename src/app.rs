@@ -659,7 +659,7 @@ impl App {
         let brand = rtl(vec![
             image(image::Handle::from_bytes(LOGO)).width(24).height(24).into(),
             space().width(10).into(),
-            text("Yorget").size(16).font(SEMIBOLD).color(p.text).into(),
+            text("یورگت").size(16).font(SEMIBOLD).color(p.text).into(),
         ])
         .align_y(Alignment::Center);
 
@@ -1062,7 +1062,7 @@ impl App {
 
         let (source_label, placeholder, hint) = match e.kind {
             AppType::Winget => ("شناسه winget", "Google.Chrome", "اسم برنامه را بنویسید و «جستجو» را بزنید تا شناسه پیدا شود. برای نصب چند بسته با هم، شناسه‌ها را با فاصله جدا کنید."),
-            AppType::Local => ("مسیر فایل", r"Installers\NetMod.exe", "فایل نصبی در پوشه Installers کنار Yorget نگه داشته می‌شود تا روی ویندوز بعدی هم پیدا شود. اگر پارامتر نصب بی‌صدا را نمی‌دانید، خالی بگذارید تا نصب‌کننده عادی باز شود."),
+            AppType::Local => ("مسیر فایل", r"Installers\NetMod.exe", "فایل نصبی در پوشه Installers کنار یورگت نگه داشته می‌شود تا روی ویندوز بعدی هم پیدا شود. اگر پارامتر نصب بی‌صدا را نمی‌دانید، خالی بگذارید تا نصب‌کننده عادی باز شود."),
             AppType::Url => ("لینک دانلود", "https://example.com/setup.exe", "لینک مستقیم فایل exe یا msi. فایل هر بار دانلود و اجرا می‌شود."),
             AppType::Command => ("دستور", "DISM /Online /Enable-Feature /FeatureName:NetFx3 /All", "این دستور با cmd و دسترسی مدیر اجرا می‌شود."),
             AppType::Gpu => ("", "", "کارت گرافیک خودکار تشخیص داده می‌شود. اگر فایل درایوری که اسمش nvidia، amd یا intel دارد در پوشه Installers\\Drivers باشد، همان نصب می‌شود. وگرنه برای Intel ابزار رسمی Intel نصب و برای NVIDIA و AMD صفحه دانلود رسمی باز می‌شود."),
@@ -1337,7 +1337,7 @@ fn store_installer(path: &std::path::Path) -> (String, String) {
             let dest = installers.join(name);
             if std::fs::copy(&path, &dest).is_ok() {
                 path = dest;
-                note = "یک نسخه از فایل در پوشه Installers کپی شد تا همراه Yorget بماند.".into();
+                note = "یک نسخه از فایل در پوشه Installers کپی شد تا همراه یورگت بماند.".into();
             }
         }
     }
